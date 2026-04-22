@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark">
+
+    <!-- Camera Preview -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Face Overlay -->
+    <com.facefilter.pro.overlay.FaceOverlayView
+        android:id="@+id/faceOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Face Detection Status Indicator -->
+    <LinearLayout
+        android:id="@+id/faceStatusContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="100dp"
+        android:background="@drawable/bg_filter_unselected"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/faceStatusDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/splash_logo" />
+
+        <TextView
+            android:id="@+id/tvFaceStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/no_face_detected"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:background="@color/overlay_dark"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/padding_medium"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- Flash Button -->
+        <ImageButton
+            android:id="@+id/btnFlash"
+            style="@style/SideButtonStyle"
+            android:contentDescription="@string/flash"
+            android:src="@drawable/ic_flash" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- App Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Timer Button -->
+        <ImageButton
+            android:id="@+id/btnTimer"
+            style="@style/SideButtonStyle"
+            android:contentDescription="@string/timer"
+            android:src="@drawable/ic_timer" />
+
+    </LinearLayout>
+
+    <!-- Timer Countdown Display -->
+    <TextView
+        android:id="@+id/tvTimerCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:textColor="@color/text_primary"
+        android:textSize="72sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        android:shadowColor="#80000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+    <!-- Bottom Controls Container -->
+    <LinearLayout
+        android:id="@+id/bottomContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:background="@drawable/bg_gradient">
+
+        <!-- Filter Label -->
+        <TextView
+            android:id="@+id/tvFilterLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Filters"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption"
+            android:textAllCaps="true"
+            android:letterSpacing="0.15" />
+
+        <!-- Filter RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFilters"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/filter_list_height"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/padding_medium"
+            android:paddingVertical="@dimen/padding_small"
+            android:overScrollMode="never" />
+
+        <!-- Capture Controls Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="32dp"
+            android:paddingBottom="32dp"
+            android:paddingTop="8dp">
+
+            <!-- Gallery Button -->
+            <ImageButton
+                android:id="@+id/btnGallery"
+                style="@style/SideButtonStyle"
+                android:contentDescription="@string/gallery"
+                android:src="@drawable/ic_gallery" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Capture Button -->
+            <FrameLayout
+                android:layout_width="@dimen/capture_button_ring"
+                android:layout_height="@dimen/capture_button_ring"
+                android:layout_gravity="center">
+
+                <!-- Animated Ring -->
+                <View
+                    android:id="@+id/captureRing"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center" />
+
+                <ImageButton
+                    android:id="@+id/btnCapture"
+                    style="@style/CaptureButtonStyle"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/capture"
+                    android:src="@drawable/ic_capture" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Switch Camera Button -->
+            <ImageButton
+                android:id="@+id/btnSwitchCamera"
+                style="@style/SideButtonStyle"
+                android:contentDescription="@string/switch_camera"
+                android:src="@drawable/ic_switch_camera" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Flash Overlay (for capture effect) -->
+    <View
+        android:id="@+id/flashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/text_primary"
+        android:alpha="0"
+        android:elevation="100dp" />
+
+</RelativeLayout>

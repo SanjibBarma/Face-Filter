@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/filter_item_margin">
+
+    <FrameLayout
+        android:id="@+id/filterContainer"
+        android:layout_width="@dimen/filter_item_size"
+        android:layout_height="@dimen/filter_item_size"
+        android:background="@drawable/bg_filter_unselected"
+        android:padding="4dp">
+
+        <!-- Filter Emoji/Icon -->
+        <TextView
+            android:id="@+id/tvFilterEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textSize="28sp"
+            android:text="😀" />
+
+        <!-- Selection Indicator -->
+        <View
+            android:id="@+id/selectionIndicator"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="4dp"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Filter Name -->
+    <TextView
+        android:id="@+id/tvFilterName"
+        style="@style/FilterTextStyle"
+        android:layout_width="@dimen/filter_item_size"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Filter" />
+
+</LinearLayout>

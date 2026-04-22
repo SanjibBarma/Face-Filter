@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.FaceFilterPro" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+
+    <style name="Theme.FaceFilterPro.Splash">
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="Theme.FaceFilterPro.Camera">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="CaptureButtonStyle">
+        <item name="android:layout_width">@dimen/capture_button_size</item>
+        <item name="android:layout_height">@dimen/capture_button_size</item>
+        <item name="android:background">@drawable/circle_button</item>
+        <item name="android:elevation">8dp</item>
+    </style>
+
+    <style name="SideButtonStyle">
+        <item name="android:layout_width">@dimen/side_button_size</item>
+        <item name="android:layout_height">@dimen/side_button_size</item>
+        <item name="android:background">@drawable/ripple_circle</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:tint">@color/text_primary</item>
+    </style>
+
+    <style name="FilterTextStyle">
+        <item name="android:textSize">@dimen/filter_text_size</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+</resources>
